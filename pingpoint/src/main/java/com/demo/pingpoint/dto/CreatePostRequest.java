@@ -7,7 +7,6 @@ import lombok.Setter;
 @Setter
 public class CreatePostRequest {
     private String content;
-    private int userId;
     private Long endpointId;
 }
 

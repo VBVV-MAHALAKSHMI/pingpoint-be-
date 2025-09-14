@@ -49,9 +49,9 @@ public class PostService {
         postRepository.delete(existing);
     }
 
-    public Post createForUserAndEndpoint(String content, int userId, Long endpointId) {
-        Person person = personRepository.findById(userId).orElseThrow();
-        EndPoint endpoint = endPointRepository.findById(endpointId).orElseThrow();
+    public Post createForUserAndEndpoint(String content, String tokenusername, Long endpointId) {
+        Person person = personRepository.findByUsername(tokenusername).orElseThrow(() -> new RuntimeException("User not found"));
+        EndPoint endpoint = endPointRepository.findById(endpointId).orElseThrow(() -> new RuntimeException("Endpoint not found"));
         Post post = Post.builder()
                 .content(content)
                 .person(person)

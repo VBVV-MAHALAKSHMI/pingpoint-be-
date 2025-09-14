@@ -23,6 +23,13 @@ public class Person {
     private String username;
     private String email;
 
+    @JsonIgnore
+    @Column(nullable = false)
+    private String password;        // store BCrypt hash
+
+    @Builder.Default
+    private String roles = "ROLE_USER";
+
     // One user can post many updates
     @OneToMany(mappedBy = "person", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default

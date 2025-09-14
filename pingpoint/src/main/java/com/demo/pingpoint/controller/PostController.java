@@ -4,6 +4,8 @@ import com.demo.pingpoint.model.Post;
 import com.demo.pingpoint.service.PostService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+
 
 import java.util.List;
 
@@ -32,10 +34,11 @@ public class PostController {
     // Create post for a user and endpoint
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Post create(@RequestBody com.demo.pingpoint.dto.CreatePostRequest request) {
+    public Post create(@RequestBody com.demo.pingpoint.dto.CreatePostRequest request,
+                       @AuthenticationPrincipal org.springframework.security.core.userdetails.User userDetails)  {
         return postService.createForUserAndEndpoint(
                 request.getContent(),
-                request.getUserId(),
+                userDetails.getUsername(),
                 request.getEndpointId()
         );
     }

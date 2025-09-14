@@ -4,7 +4,11 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.*;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
 
 @Entity
 @Getter
@@ -13,6 +17,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 @AllArgsConstructor
 @Builder
 @Table(name="endpoints")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class EndPoint {
 
     @Id
@@ -23,7 +28,7 @@ public class EndPoint {
 
     @OneToMany(mappedBy = "endpoint", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    @JsonIgnore
+    @JsonBackReference
     private List<Post> updates = new ArrayList<>();
 
     @ManyToMany(mappedBy = "subscribedEndpoints")
